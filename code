@@ -1,0 +1,73 @@
+
+#define TRIG_PIN 9
+#define ECHO_PIN 10
+#define BUZZER_PIN 8
+
+long duration;
+int distance;
+
+void setup() {
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  // Send ultrasonic pulse
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+
+  digitalWrite(TRIG_PIN, LOW);
+
+  // Read echo response
+  duration = pulseIn(ECHO_PIN, HIGH, 30000);
+
+  // Calculate distance in cm
+  if (duration == 0) {
+    distance = -1;
+  } else {
+    distance = duration * 0.0343 / 2;
+  }
+
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  // Obstacle detection
+  if (distance > 0 && distance <= 20) {
+    // Very close obstacle
+    digitalWrite(BUZZER_PIN, HIGH);
+    delay(100);
+    digitalWrite(BUZZER_PIN, LOW);
+    delay(100);
+
+  }
+  else if (distance > 20 && distance <= 50) {
+    // Medium distance obstacle
+    digitalWrite(BUZZER_PIN, HIGH);
+    delay(200);
+    digitalWrite(BUZZER_PIN, LOW);
+    delay(300);
+
+  }
+  else if (distance > 50 && distance <= 100) {
+    // Far obstacle
+    digitalWrite(BUZZER_PIN, HIGH);
+    delay(100);
+    digitalWrite(BUZZER_PIN, LOW);
+    delay(700);
+
+  }
+  else {
+    // No obstacle nearby
+    digitalWrite(BUZZER_PIN, LOW);
+  }
+
+  delay(50);
+}
