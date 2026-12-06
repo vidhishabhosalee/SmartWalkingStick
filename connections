@@ -1,0 +1,30 @@
+## 🔌 Circuit Connections
+
+### Ultrasonic Sensor (HC-SR04) to Arduino UNO
+
+| Sensor Pin | Arduino Pin |
+|---|---|
+| VCC | 5V |
+| GND | GND |
+| TRIG | Digital Pin 9 |
+| ECHO | Digital Pin 10 |
+
+### Buzzer to Arduino UNO
+
+| Buzzer Pin | Arduino Pin |
+|---|---|
+| Positive (+) | Digital Pin 8 |
+| Negative (-) | GND |
+
+### Power Supply
+- Arduino is powered using a battery.
+- The ultrasonic sensor receives 5V from Arduino.
+- All components share a common ground.
+
+## 💻 Working Principle
+
+1. The ultrasonic sensor continuously measures the distance to nearby obstacles.
+2. Arduino processes the distance readings.
+3. The buzzer produces alerts depending on the distance.
+4. Faster beeping indicates that an obstacle is closer.
+5. Slower beeping indicates that an obstacle is farther away.
